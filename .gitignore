@@ -1,0 +1,6 @@
+# API 키가 포함된 설정 파일 제외 (보안)
+config.js
+
+# OS 관련 파일
+.DS_Store
+Thumbs.db

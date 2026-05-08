@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>오늘 하루 어땠나요? | 감정일기</title>
+    <!-- 스타일 시트 연결 -->
+    <link rel="stylesheet" href="style.css">
+    <!-- 아이콘 폰트 (Lucide Icons) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <main class="app-container">
+        <!-- 1. 제목 영역 -->
+        <header>
+            <h1>오늘 하루 어땠나요?</h1>
+        </header>
+
+        <!-- 2. 감정일기 입력창 -->
+        <section class="diary-input-wrapper">
+            <textarea id="diaryInput" placeholder="여기에 오늘의 감정을 자유롭게 적어보세요. 말 못할 고민도 괜찮아요..."></textarea>
+        </section>
+
+        <!-- 3. 버튼 그룹 (음성 입력, AI 상담사) -->
+        <div class="button-group">
+            <button id="voiceBtn" class="btn btn-voice">
+                <i data-lucide="mic"></i>
+                <span>음성 입력</span>
+            </button>
+            <button id="aiBtn" class="btn btn-ai">
+                <i data-lucide="sparkles"></i>
+                <span>AI 상담사</span>
+            </button>
+        </div>
+
+        <!-- 4. AI 상담사 답변 영역 -->
+        <section class="ai-response-container" id="aiResponseArea">
+            <div class="ai-response-title">AI Counselor</div>
+            <div id="aiContent" class="ai-content">
+                <p class="ai-placeholder">일기를 작성하고 AI 상담사 버튼을 눌러보세요.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 설정 및 스크립트 연결 -->
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // 아이콘 초기화 (Lucide Icons)
+        lucide.createIcons();
+    </script>
+</body>
+</html>
