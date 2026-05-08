@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+/* 
+  NoteMind 디자인 시스템 - Tailwind v4 버전 
+  고급스러운 다크 모드와 세련된 블루/퍼플 테마를 정의합니다.
+*/
+
+@theme inline {
+  /* 메인 색상 시스템 */
+  --color-primary-50: oklch(0.97 0.01 250);
+  --color-primary-100: oklch(0.92 0.03 250);
+  --color-primary-500: oklch(0.6 0.15 250); /* 메인 블루 */
+  --color-primary-600: oklch(0.5 0.18 260);
+  
+  --color-accent-500: oklch(0.6 0.2 300);   /* 메인 퍼플 */
+  
+  --color-bg-dark: oklch(0.15 0.02 250);     /* 배경 다크 */
+  --color-card-dark: oklch(0.2 0.03 250);    /* 카드 배경 */
+  
+  /* 애니메이션 및 특수 효과 */
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+  --background: oklch(0.98 0.01 250);
+  --foreground: oklch(0.2 0.02 250);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.02 250);
+}
+
+/* 기본 다크 모드 설정 */
+:root[class~="dark"], .dark {
+  --background: oklch(0.12 0.02 260);
+  --foreground: oklch(0.98 0.01 260);
+  --card: oklch(0.18 0.02 260 / 0.8); /* 글래스모피즘 효과를 위한 투명도 */
+  --card-foreground: oklch(0.98 0.01 260);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground transition-colors duration-300;
+    background-image: 
+      radial-gradient(at 0% 0%, oklch(0.3 0.1 260 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, oklch(0.3 0.1 300 / 0.15) 0px, transparent 50%);
+    min-height: 100vh;
+  }
+}
+
+/* 유틸리티 클래스: 글래스모피즘 */
+@layer utilities {
+  .glass {
+    @apply bg-card backdrop-blur-xl border border-white/10 shadow-xl;
+  }
+  
+  .glass-dark {
+    @apply bg-black/40 backdrop-blur-xl border border-white/5 shadow-2xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-500 to-accent-500;
+  }
+}
+
+/* 스크롤바 커스텀 */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
